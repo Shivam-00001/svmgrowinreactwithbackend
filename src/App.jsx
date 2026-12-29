@@ -2,6 +2,10 @@ import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Background from './Background.jsx'
 import Layout from './components/Layout.jsx'
+import { AuthProvider } from './auth/AuthContext.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import './auth/auth.css'
+import SiteEditor from './auth/SiteEditor.jsx'
 import Home from './pages/Home.jsx'
 import BanquetHall from './pages/BanquetHall.jsx'
 import CulturalDance from './pages/CulturalDance.jsx'
@@ -56,12 +60,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <Background />
+      <AuthProvider>
       <Layout>
       <Routes>
         {pages.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="*" element={<Home />} />
       </Routes>
       </Layout>
+      <SiteEditor />
+      </AuthProvider>
       <PageEffects />
     </BrowserRouter>
   )

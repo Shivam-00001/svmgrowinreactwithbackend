@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext.jsx'
 
 const social = [
   ['https://www.facebook.com/', 'fb.png', 'Facebook'],
@@ -20,6 +21,9 @@ const links = [
 
 export default function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const { user, openAuth, logout } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <>
@@ -33,7 +37,25 @@ export default function Layout({ children }) {
             <a href="https://wa.me/916383814585" target="_blank" rel="noreferrer">
               <img src="/wlogo.png" alt="WhatsApp" />
             </a>
-            <Link to="/#contact" className="btn primary pop-blink" id="book-btn">Book Now</Link>
+            {user ? (
+              <>
+                <Link to="/#contact" className="btn primary pop-blink" id="book-btn">Book Now</Link>
+                <div className="au-profile">
+                  <button type="button" className="au-avatar" aria-label="My profile" aria-expanded={profileOpen}
+                    onClick={() => setProfileOpen((open) => !open)}>
+                    {(user.name || user.email)[0].toUpperCase()}
+                  </button>
+                  {profileOpen && (
+                    <div className="au-menu" onClick={() => setProfileOpen(false)}>
+                      <Link to="/dashboard">My profile</Link>
+                      <button type="button" onClick={() => { navigate('/'); logout() }}>Log out</button>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <button type="button" className="btn primary pop-blink" id="book-btn" onClick={openAuth}>Book Now</button>
+            )}
           </div>
           <div className="menu-toggle" onClick={() => setMenuOpen((open) => !open)}>☰</div>
         </div>
