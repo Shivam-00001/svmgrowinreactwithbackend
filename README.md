@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # SVM GroWin website (React + Vite)
 
 Needs Node 20 or newer.
@@ -14,3 +15,7 @@ When hosting, set the server to return `index.html` for unknown paths, so that r
 # svmgrowinreacte
 react event managment project
 >>>>>>> 513ec6c92329e632b990fbc9445539f4ee95196e
+=======
+# svmgrowinreactwithbackend
+react event managment project with backend
+>>>>>>> efdb10b3c2357351f8f2dc809bf9e12677c50333
