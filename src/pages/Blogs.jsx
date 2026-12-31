@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
+<<<<<<< HEAD
 import Posts from './Posts.jsx'
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 
 export default function Blogs() {
   return (
@@ -52,7 +55,45 @@ industry trends and announcements from SVM GroWin.
 
 
 
+<<<<<<< HEAD
 <Posts type="offer" title="🎁 Running Offers" />
+=======
+<div className="project-details">
+
+    <h3>🎁 Running Offers</h3>
+
+    <div className="process-grid">
+
+        <div className="process-card">
+            <span>30%</span>
+            <h4>Wedding Shoot</h4>
+            <p>Special booking discount available.</p>
+        </div>
+
+        <div className="process-card">
+            <span>25%</span>
+            <h4>Graphic Design</h4>
+            <p>Logo and branding packages.</p>
+        </div>
+
+        <div className="process-card">
+            <span>20%</span>
+            <h4>Tent House</h4>
+            <p>Complete event setup offers.</p>
+        </div>
+
+        <div className="process-card">
+            <span>15%</span>
+            <h4>Photography</h4>
+            <p>Wedding and event photography.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 
 <div className="project-stats">
 
@@ -103,7 +144,45 @@ industry trends and announcements from SVM GroWin.
 
 
 
+<<<<<<< HEAD
 <Posts type="blog" title="📚 Featured Articles" />
+=======
+<div className="project-details">
+
+    <h3>📚 Featured Articles</h3>
+
+    <div className="process-grid">
+
+        <div className="process-card">
+            <span>01</span>
+            <h4>Perfect Wedding Planning</h4>
+            <p>Essential tips for organizing successful events.</p>
+        </div>
+
+        <div className="process-card">
+            <span>02</span>
+            <h4>Graphic Design Trends</h4>
+            <p>Latest creative branding and design ideas.</p>
+        </div>
+
+        <div className="process-card">
+            <span>03</span>
+            <h4>Photography Secrets</h4>
+            <p>Professional tips for stunning photographs.</p>
+        </div>
+
+        <div className="process-card">
+            <span>04</span>
+            <h4>Business Growth Ideas</h4>
+            <p>Strategies to attract more customers.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 
 <div className="project-details">
 

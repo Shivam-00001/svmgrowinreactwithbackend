@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"type":"module","scripts":{"start":"node --env-file=.env server.js"},"dependencies":{"express":"^5.1.0","mongoose":"^8.0.0","bcryptjs":"^3.0.0","nodemailer":"^7.0.0","jsonwebtoken":"^9.0.0"}}
+=======
+{"type":"module","scripts":{"start":"node --env-file=.env server.js"},"dependencies":{"express":"^5.1.0","mongoose":"^8.0.0","bcryptjs":"^3.0.0","jsonwebtoken":"^9.0.0"}}
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿import express from 'express'
 import mongoose from 'mongoose'
 import bcrypt from 'bcryptjs'
@@ -8,14 +9,27 @@ import nodemailer from 'nodemailer'
 const { lookup } = await import('node:dns/promises')
 const { address } = await lookup('smtp.gmail.com', { family: 4 }).catch(() => ({ address: 'smtp.gmail.com' }))
 const mailer = nodemailer.createTransport({ host: address, port: 465, secure: true, tls: { servername: 'smtp.gmail.com' }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } })
+=======
+import express from 'express'
+import mongoose from 'mongoose'
+import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 
 const { Schema, model } = mongoose
 const ref = (name) => ({ type: Schema.Types.ObjectId, ref: name })
 const User = model('User', new Schema({ name: String, type: String, email: { type: String, unique: true }, mobile: { type: String, unique: true }, password: String, otp: String, otpExpires: Date, otpTries: Number }))
+<<<<<<< HEAD
 User.schema.add({ blocked: Boolean, blockReason: String })
 const Business = model('Business', new Schema({ owner: ref('User'), name: String, address: String, photo: String, facebook: String, instagram: String, youtube: String }))
 const Item = model('Item', new Schema({ business: ref('Business'), title: String, details: String, photo: String, price: { type: String, match: [/^\d+(\s*\+.*)?$/, 'Price number se shuru karo, jaise 1000 ya 1000+ extra.'] }, qty: { type: Number, min: 1 } }))
 const Booking = model('Booking', new Schema({ business: ref('Business'), item: ref('Item'), customer: ref('User'), title: String, price: Number, date: String, paid: Number, reason: String, status: { type: String, default: 'requested' } }, { timestamps: true }))
+=======
+User.schema.add({ blocked: Boolean })
+const Business = model('Business', new Schema({ owner: ref('User'), name: String, address: String, photo: String, facebook: String, instagram: String, youtube: String }))
+const Item = model('Item', new Schema({ business: ref('Business'), title: String, details: String, photo: String, price: { type: Number, min: 0 }, qty: { type: Number, min: 1 } }))
+const Booking = model('Booking', new Schema({ business: ref('Business'), item: ref('Item'), customer: ref('User'), title: String, price: Number, date: String, paid: Number, status: { type: String, default: 'requested' } }, { timestamps: true }))
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 const slot = new Schema({ item: ref('Item'), date: String, used: Number })
 slot.index({ item: 1, date: 1 }, { unique: true })
 const Slot = model('Slot', slot)
@@ -23,10 +37,13 @@ const Log = model('Log', new Schema({ who: String, action: String }, { timestamp
 
 const Content = model('Content', new Schema({ key: { type: String, unique: true }, value: String }))
 
+<<<<<<< HEAD
 const Post = model('Post', new Schema({ type: { type: String, enum: ['offer', 'blog'] }, badge: String, title: { type: String, required: true }, text: String, photo: String }, { timestamps: true }))
 
 const Notice = model('Notice', new Schema({ users: [ref('User')], message: String, reason: String }, { timestamps: true }))
 
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 const app = express()
 app.use(express.json({ limit: '3mb' }))
 // every successful change is logged
@@ -45,19 +62,27 @@ const auth = (...types) => async (req, res, next) => {
 app.post('/api/register', async (req, res) => {
   const { name, type, email, mobile, password } = req.body
   if (!['customer', 'business'].includes(type) || !String(name ?? '').trim() || !email || !mobile || String(password).length < 6) fail('Fill all fields.')
+<<<<<<< HEAD
   if (!/^[6-9]\d{9}$/.test(String(mobile))) fail('Enter a valid 10-digit mobile number.')
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   await User.create({ name: String(name ?? '').trim(), type, email: String(email).trim().toLowerCase(), mobile: String(mobile), password: await bcrypt.hash(String(password), 10) })
   res.json({})
 })
 app.post('/api/login', async (req, res) => {
   const u = await find(req.body.id)
   if (!u || !(await bcrypt.compare(String(req.body.password), u.password))) fail('Wrong email/mobile or password.')
+<<<<<<< HEAD
   if (u.blocked) fail('Your account is blocked. Reason: ' + (u.blockReason || '-'))
+=======
+  if (u.blocked) fail('Your account is blocked.')
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   req.user = u
   res.json({ token: jwt.sign({ id: u.id }, process.env.JWT_SECRET, { expiresIn: '7d' }), user: { id: u.id, name: u.name, type: u.type, email: u.email, mobile: u.mobile } })
 })
 app.post('/api/otp', async (req, res) => {
   const u = await find(req.body.id) ?? fail('No account found.')
+<<<<<<< HEAD
   if (u.otp && u.otpExpires - Date.now() > 240000) fail('OTP already sent. Wait 1 minute.')
   const otp = String(Math.floor(100000 + Math.random() * 900000))
   Object.assign(u, { otp, otpExpires: Date.now() + 300000, otpTries: 0 })
@@ -71,6 +96,13 @@ app.post('/api/otp', async (req, res) => {
     fail('Could not send the email. Try again later.')
   }
   res.json({})
+=======
+  const otp = String(Math.floor(100000 + Math.random() * 900000))
+  Object.assign(u, { otp, otpExpires: Date.now() + 300000, otpTries: 0 })
+  await u.save()
+  // TODO: send by SMS/email here
+  res.json(process.env.DEMO_OTP === 'true' ? { otp } : {})
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 })
 app.post('/api/reset', async (req, res) => {
   const u = await find(req.body.id) ?? fail('No account found.')
@@ -91,6 +123,7 @@ app.post('/api/me', auth(), async (req, res) => {
   if (!name) fail('Enter your name.')
   await req.user.set({ name }).save(); res.json({ name })
 })
+<<<<<<< HEAD
 app.get('/api/posts', async (req, res) => res.json(await Post.find().sort('-createdAt')))
 app.post('/api/posts', auth('admin'), async (req, res) => res.json(await Post.create(req.body)))
 app.put('/api/posts/:id', auth('admin'), async (req, res) => res.json(await Post.findByIdAndUpdate(req.params.id, req.body, { runValidators: true })))
@@ -99,6 +132,8 @@ const needReason = (req) => String(req.body?.reason ?? '').trim().slice(0, 300) 
 const notify = (users, message, reason) => Notice.create({ users: users.filter(Boolean), message, reason })
 // each user sees their own notices, admin sees all
 app.get('/api/notices', auth(), async (req, res) => res.json(await Notice.find(req.user.type === 'admin' ? {} : { users: req.user._id }).sort('-createdAt').limit(50)))
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 app.post('/api/logout', auth(), (req, res) => res.json({}))
 const pick = (body, keys) => Object.fromEntries(keys.filter((k) => body[k] !== undefined && body[k] !== '').map((k) => [k, body[k]]))
 const BIZ = ['name', 'address', 'photo', 'facebook', 'instagram', 'youtube'], ITEM = ['title', 'details', 'photo', 'price', 'qty']
@@ -124,12 +159,16 @@ app.route('/api/items/:id').all(auth('business', 'admin'), async (req, res, next
   await mine(req, req.item.business)
   next()
 }).put(async (req, res) => res.json(await req.item.set(pick(req.body, ITEM)).save()))
+<<<<<<< HEAD
   .delete(async (req, res) => {
     const reason = needReason(req)
     const owner = (await Business.findById(req.item.business))?.owner
     await notify([owner, ...await Booking.find({ item: req.item.id }).distinct('customer')], `Card "${req.item.title}" deleted by ${req.user.type}`, reason)
     await req.item.deleteOne(); res.json({})
   })
+=======
+  .delete(async (req, res) => { await req.item.deleteOne(); res.json({}) })
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 app.get('/api/free', auth(), async (req, res) => {
   const item = await Item.findById(req.query.item) ?? fail('Card not found.')
   const used = (await Slot.findOne({ item: item.id, date: String(req.query.date) }))?.used ?? 0
@@ -140,7 +179,11 @@ app.post('/api/bookings', auth('customer'), async (req, res) => {
   const date = String(req.body.date)
   if (!/^\d{4}-\d\d-\d\d$/.test(date) || date < new Date().toLocaleDateString('en-CA')) fail('Choose a valid date.')
   const business = await Business.findOne({ _id: item.business, owner: { $nin: await hidden() } }) ?? fail('Business not available.')
+<<<<<<< HEAD
   res.json(await Booking.create({ business: business.id, item: item.id, customer: req.user.id, title: item.title, price: parseInt(item.price, 10), date }))
+=======
+  res.json(await Booking.create({ business: business.id, item: item.id, customer: req.user.id, title: item.title, price: item.price, date }))
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 })
 // requested -> confirmed or rejected (business) -> paid (customer)
 app.patch('/api/bookings/:id', auth(), async (req, res) => {
@@ -156,17 +199,24 @@ app.patch('/api/bookings/:id', auth(), async (req, res) => {
     try { await Slot.updateOne({ item: k.item, date: k.date, used: { $lt: item.qty } }, { $inc: { used: 1 } }, { upsert: true }) }
     catch (e) { if (e.code === 11000) fail('Sold out on this date.'); throw e }
   }
+<<<<<<< HEAD
   if (action === 'cancel' && type === 'business') fail('Business booking cancel nahi kar sakta.', 403)
   const reason = ['reject', 'cancel'].includes(action) ? needReason(req) : undefined
   const change = { status: to, ...(reason && { reason }), ...(action === 'pay' && { paid: Math.round(k.price * 10) / 100 }) } // demo payment, no money moves
+=======
+  const change = { status: to, ...(action === 'pay' && { paid: Math.round(k.price * 10) / 100 }) } // demo payment, no money moves
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   const done = await Booking.findOneAndUpdate({ _id: k.id, status: k.status }, change)
   const release = (action === 'confirm' && !done) || (action === 'cancel' && done && k.status !== 'requested')
   if (release) await Slot.updateOne({ item: k.item, date: k.date }, { $inc: { used: -1 } })
   if (!done) fail('Booking changed. Try again.')
+<<<<<<< HEAD
   if (reason) {
     const owner = (await Business.findById(k.business))?.owner
     await notify([k.customer, owner], `Booking "${k.title}" (${k.date}) ${to} by ${type}`, reason)
   }
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   res.json({})
 })
 app.get('/api/bookings', auth(), async (req, res) => {
@@ -178,6 +228,7 @@ app.get('/api/bookings', auth(), async (req, res) => {
 })
 app.get('/api/users', auth('admin'), async (req, res) => res.json(await User.find({}, 'name type email mobile blocked')))
 app.put('/api/users/:id', auth('admin'), async (req, res) => {
+<<<<<<< HEAD
   const change = pick(req.body, ['name', 'email', 'mobile', 'blocked'])
   if (change.blocked === true) change.blockReason = needReason(req)
   const u = await User.findOneAndUpdate({ _id: req.params.id, type: { $ne: 'admin' } }, change)
@@ -188,13 +239,23 @@ app.delete('/api/users/:id', auth('admin'), async (req, res) => {
   const reason = needReason(req)
   const gone = await User.findById(req.params.id)
   if (gone && gone.type !== 'admin') await notify([gone._id], `Account ${gone.name || gone.email} deleted by admin`, reason)
+=======
+  await User.findOneAndUpdate({ _id: req.params.id, type: { $ne: 'admin' } }, pick(req.body, ['name', 'email', 'mobile', 'blocked']))
+  res.json({})
+})
+app.delete('/api/users/:id', auth('admin'), async (req, res) => {
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   const ids = await Business.find({ owner: req.params.id }).distinct('_id')
   await Item.deleteMany({ business: { $in: ids } }); await Business.deleteMany({ _id: { $in: ids } })
   await User.deleteOne({ _id: req.params.id, type: { $ne: 'admin' } }); res.json({})
 })
 app.delete('/api/businesses/:id', auth('business', 'admin'), async (req, res) => {
+<<<<<<< HEAD
   const b = await mine(req, req.params.id), reason = needReason(req)
   await notify([b.owner, ...await Booking.find({ business: b.id }).distinct('customer')], `Business "${b.name}" deleted by ${req.user.type}`, reason)
+=======
+  const b = await mine(req, req.params.id)
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   await Item.deleteMany({ business: b.id }); await b.deleteOne(); res.json({})
 })
 app.get('/api/logs', auth('admin'), async (req, res) => res.json(await Log.find().sort('-createdAt').limit(200)))
@@ -202,6 +263,7 @@ app.use((err, req, res, next) => res.status(err.status || 400).json({ error: err
 
 await mongoose.connect(process.env.MONGO_URL)
 await Slot.init()
+<<<<<<< HEAD
 // first run only: copy the old fixed offers and articles into the database
 if (!(await Content.exists({ key: 'posts-seeded' }))) {
   const rows = (type, list) => list.map(([badge, title, text]) => ({ type, badge, title, text }))
@@ -214,3 +276,8 @@ if (!(await Content.exists({ key: 'posts-seeded' }))) {
 const { ADMIN_EMAIL: email, ADMIN_PASSWORD: pass } = process.env
 if (email && pass) await User.findOneAndUpdate({ type: 'admin' }, { email: email.trim().toLowerCase(), mobile: 'admin', password: await bcrypt.hash(pass, 10) }, { upsert: true })
 app.listen(5000, () => console.log('API on http://localhost:5000'))
+=======
+const { ADMIN_EMAIL: email, ADMIN_PASSWORD: pass } = process.env
+if (email && pass) await User.findOneAndUpdate({ type: 'admin' }, { email: email.trim().toLowerCase(), mobile: 'admin', password: await bcrypt.hash(pass, 10) }, { upsert: true })
+app.listen(5000, () => console.log('API on http://localhost:5000'))
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c

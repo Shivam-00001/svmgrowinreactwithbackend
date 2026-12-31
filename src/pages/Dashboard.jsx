@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import Modal from '../auth/Modal.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
+<<<<<<< HEAD
 import SiteManager from './SiteManager.jsx'
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 import { api, updateName } from '../auth/store.js'
 
 // Shrink the photo so it fits in browser storage
@@ -35,7 +38,10 @@ function statusText(k, customer) {
   if (k.status === 'paid') return '✅ Booking confirmed'
   return k.status
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 function Table({ head, rows, cells, actions }) {
   if (!rows.length) return <p className="section-desc">No records.</p>
   return (
@@ -54,13 +60,17 @@ export default function Dashboard() {
   const [openId, setOpenId] = useState(null)
   const [edit, setEdit] = useState(null)
   const [view, setView] = useState(null)
+<<<<<<< HEAD
   const [picked, setPicked] = useState(null) // { id, show: 'cards' | 'bookings' }
   const [ask, setAsk] = useState(null)
   const [notices, setNotices] = useState([])
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem(key) || '[]'))
   const [message, setMessage] = useState('')
   const saveCart = (next) => { setCart(next); localStorage.setItem(key, JSON.stringify(next)) }
 
+<<<<<<< HEAD
   const load = async () => {
     setNotices(await api('notices'))
     setData({
@@ -68,6 +78,12 @@ export default function Dashboard() {
     users: user.type === 'admin' ? await api('users') : [],
     })
   }
+=======
+  const load = async () => setData({
+    businesses: await api('businesses'), items: await api('items'), bookings: await api('bookings'),
+    users: user.type === 'admin' ? await api('users') : [],
+  })
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   const run = async (task, done = '') => {
     try { await task(); setMessage(done) } catch (err) { setMessage(err.message) }
     await load().catch((err) => setMessage(err.message))
@@ -77,17 +93,26 @@ export default function Dashboard() {
   if (!user) return <Navigate to="/" replace />
   const { type } = user
   const admin = type === 'admin', customer = type === 'customer'
+<<<<<<< HEAD
   const tabs = admin ? ['Users', 'Businesses', 'Bookings', 'Website'] : customer ? ['Shop', 'Cart', 'My bookings'] : ['Businesses', 'Booking requests']
+=======
+  const tabs = admin ? ['Users', 'Businesses', 'Cards', 'Bookings'] : customer ? ['Shop', 'Cart', 'My bookings'] : ['Businesses', 'Cards', 'Booking requests']
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   const current = tab || tabs[0]
   const mine = admin ? data.businesses : data.businesses.filter((b) => b.owner === user.id)
   const cards = data.items.filter((i) => mine.some((b) => b._id === i.business))
   const bizName = (id) => data.businesses.find((b) => b._id === id)?.name
+<<<<<<< HEAD
   // opens the reason box, then sends the reason with the request
   const withReason = (title, path, method, body = {}) => setAsk({ title, send: (reason) => run(async () => { await api(path, method, { ...body, reason }); setAsk(null) }, 'Done.') })
   const remove = (path) => withReason('Delete', path, 'DELETE')
   const act = (k, action) => ['reject', 'cancel'].includes(action)
     ? withReason(action === 'reject' ? 'Reject booking' : 'Cancel booking', 'bookings/' + k._id, 'PATCH', { action })
     : run(() => api('bookings/' + k._id, 'PATCH', { action }), 'Done.')
+=======
+  const remove = (path) => confirm('Delete?') && run(() => api(path, 'DELETE'), 'Deleted.')
+  const act = (k, action) => run(() => api('bookings/' + k._id, 'PATCH', { action }), 'Done.')
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
   const crud = (kind, row) => <>
     <Btn onClick={() => setView(row)}>View</Btn>
     <Btn tone="blue" onClick={() => setEdit({ kind, row })}>Edit</Btn>
@@ -126,12 +151,16 @@ export default function Dashboard() {
     }
   }, 'Request business ko bhej di gayi.')
 
+<<<<<<< HEAD
   // Businesses tab can show the cards or bookings of one business
   const pickedId = current === 'Businesses' ? picked?.id : null
   const showCards = pickedId && picked.show === 'cards'
   const showBookings = ['Bookings', 'Booking requests'].includes(current) || current === 'My bookings' || (pickedId && picked.show === 'bookings')
   const bookingList = pickedId ? data.bookings.filter((k) => k.business?._id === pickedId) : data.bookings
   const companies = [...new Set(bookingList.map((k) => k.business?.name ?? 'Deleted business'))]
+=======
+  const companies = [...new Set(data.bookings.map((k) => k.business?.name ?? 'Deleted business'))]
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 
   return (
     <section className="section au-page">
@@ -141,6 +170,7 @@ export default function Dashboard() {
         <div className="au-actions">{tabs.map((t) => <Btn key={t} tone={t === current ? 'blue' : ''} onClick={() => { setTab(t); setOpenId(null); setMessage('') }}>{t}{t === 'Cart' && ` (${cart.length})`}</Btn>)}</div>
         {message && <p className="au-notice" role="status">{message}</p>}
 
+<<<<<<< HEAD
         {notices.length > 0 && (
           <details open>
             <summary>Messages ({notices.length})</summary>
@@ -156,12 +186,21 @@ export default function Dashboard() {
 
         {current === 'Businesses' && <>
           {!admin && mine.length === 0 && <Btn tone="green" onClick={() => setEdit({ kind: 'businesses', row: {} })}>+ Add business</Btn>}
+=======
+        {current === 'Users' && <Table head={['Name', 'Type', 'Email', 'Mobile', 'Status']} rows={data.users.filter((u) => u.type !== 'admin')}
+          cells={(u) => [u.name || '-', u.type, u.email, u.mobile, u.blocked ? 'Blocked' : 'Active']}
+          actions={(u) => <>{crud('users', u)}<Btn onClick={() => run(() => api('users/' + u._id, 'PUT', { blocked: !u.blocked }))}>{u.blocked ? 'Unblock' : 'Block'}</Btn></>} />}
+
+        {current === 'Businesses' && <>
+         {!admin && mine.length === 0 && <Btn tone="green" onClick={() => setEdit({ kind: 'businesses', row: {} })}>+ Add business</Btn>}
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
           <Table head={['Photo', 'Business', 'Address', ...(admin ? ['Owner', 'Email', 'Mobile'] : [])]}
             rows={admin ? mine.map((b) => {
               const o = data.users.find((u) => u._id === b.owner)
               return { ...b, ownerName: o?.name || '-', email: o?.email ?? '-', mobile: o?.mobile ?? '-' }
             }) : mine}
             cells={(b) => [<img src={b.photo} alt="" />, b.name, b.address, ...(admin ? [b.ownerName, b.email, b.mobile] : [])]}
+<<<<<<< HEAD
             actions={(b) => <>{crud('businesses', b)}<Btn tone="green" onClick={() => setEdit({ kind: 'items', row: { business: b._id } })}>+ Add card</Btn>
               <Btn tone={picked?.id === b._id && picked.show === 'cards' ? 'blue' : ''} onClick={() => setPicked({ id: b._id, show: 'cards' })}>Cards ({data.items.filter((i) => i.business === b._id).length})</Btn>
               <Btn tone={picked?.id === b._id && picked.show === 'bookings' ? 'blue' : ''} onClick={() => setPicked({ id: b._id, show: 'bookings' })}>Bookings ({data.bookings.filter((k) => k.business?._id === b._id).length})</Btn></>} />
@@ -170,6 +209,17 @@ export default function Dashboard() {
         {showCards && <>
           <h3>{bizName(pickedId)}: Cards</h3>
           <Table head={['Photo', 'Business', 'Title', 'Price', 'Per date']} rows={cards.filter((i) => i.business === pickedId)}
+=======
+            actions={(b) => <>
+  {crud('businesses', b)}
+  <Btn tone="green" onClick={() => setEdit({ kind: 'items', row: { business: b._id } })}>+ Add card</Btn>
+</>} />
+        </>}
+
+        {current === 'Cards' && <>
+          {mine.map((b) => <Btn key={b._id} tone="green" onClick={() => setEdit({ kind: 'items', row: { business: b._id } })}>+ Card in {b.name}</Btn>)}
+          <Table head={['Photo', 'Business', 'Title', 'Price', 'Per date']} rows={cards}
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
             cells={(i) => [<img src={i.photo} alt="" />, bizName(i.business), i.title, '₹' + i.price, i.qty]} actions={(i) => crud('items', i)} />
         </>}
 
@@ -200,23 +250,37 @@ export default function Dashboard() {
           {cart.length > 0 && <Btn tone="green" onClick={sendRequests}>Book (send request)</Btn>}
         </>}
 
+<<<<<<< HEAD
         {showBookings && <>
+=======
+        {['Bookings', 'My bookings', 'Booking requests'].includes(current) && <>
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
           {!companies.length && <p className="section-desc">No bookings.</p>}
           {companies.map((name) => (
             <div key={name}>
               <h3>{name}</h3>
+<<<<<<< HEAD
               <Table head={['Item', 'Date', ...(type === 'business' ? [] : ['Customer']), 'Price', 'Paid', 'Status']} rows={bookingList.filter((k) => (k.business?.name ?? 'Deleted business') === name)}
                 cells={(k) => [k.title, k.date, ...(type === 'business' ? [] : [k.customer?.name || k.customer?.email || '-']), '₹' + k.price, k.paid ? '₹' + k.paid : '-', <span className={'au-status ' + k.status}>{statusText(k, customer)}{k.reason && ` (Reason: ${k.reason})`}</span>]}
+=======
+              <Table head={['Item', 'Date', ...(type === 'business' ? [] : ['Customer']), 'Price', 'Paid', 'Status']} rows={data.bookings.filter((k) => (k.business?.name ?? 'Deleted business') === name)}
+                cells={(k) => [k.title, k.date, ...(type === 'business' ? [] : [k.customer?.name || k.customer?.email || '-']), '₹' + k.price, k.paid ? '₹' + k.paid : '-', <span className={'au-status ' + k.status}>{statusText(k, customer)}</span>]}
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
                 actions={(k) => <>
                   <Btn onClick={() => setView({ ...k, business: k.business?.name, ...(k.customer && { customer: [k.customer.name, k.customer.email, k.customer.mobile].filter(Boolean).join(', ') }) })}>View</Btn>
                   {!customer && k.status === 'requested' && <><Btn tone="green" onClick={() => act(k, 'confirm')}>Accept</Btn><Btn tone="red" onClick={() => act(k, 'reject')}>Reject</Btn></>}
                   {customer && k.status === 'confirmed' && <Btn tone="green" onClick={() => confirm(`Demo payment: ₹${Math.round(k.price * 10) / 100} (10%)`) && act(k, 'pay')}>Pay 10%</Btn>}
+<<<<<<< HEAD
                   {!['cancelled', 'rejected'].includes(k.status) && type !== 'business' && <Btn tone="red" onClick={() => (!customer || k.status !== 'paid' || confirm(`Your 10% paid amount (₹${k.paid}) will not be refunded. Cancel booking?`)) && act(k, 'cancel')}>Cancel</Btn>}
+=======
+                  {!['cancelled', 'rejected'].includes(k.status) && <Btn tone="red" onClick={() => confirm('Cancel booking?') && act(k, 'cancel')}>Cancel</Btn>}
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
                 </>} />
             </div>
           ))}
         </>}
 
+<<<<<<< HEAD
         {ask && (
           <Modal title={ask.title} onClose={() => setAsk(null)}>
             <form className="au-form" onSubmit={(e) => ask.send(values(e).reason)}>
@@ -227,6 +291,8 @@ export default function Dashboard() {
           </Modal>
         )}
 
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
         {view && (
           <Modal title="Details" onClose={() => setView(null)}>
             {view.photo && <img className="au-preview" src={view.photo} alt="" />}
@@ -240,7 +306,11 @@ export default function Dashboard() {
               {edit.kind === 'items' && <input type="hidden" name="business" value={edit.row.business} />}
               {fields[edit.kind].map((f) => (
                 <label key={f}>{f === 'qty' ? 'Quantity per date' : f}
+<<<<<<< HEAD
                   <input name={f} defaultValue={edit.row[f]} type={f === 'qty' ? 'number' : 'text'} min={f === 'qty' ? 1 : undefined} pattern={f === 'price' ? '\\d+(\\s*\\+.*)?' : undefined} title={f === 'price' ? 'Jaise 1000 ya 1000+ extra' : undefined} required={['name', 'address', 'title', 'price', 'qty', 'email', 'mobile'].includes(f)} />
+=======
+                  <input name={f} defaultValue={edit.row[f]} type={f === 'price' || f === 'qty' ? 'number' : 'text'} min={f === 'qty' ? 1 : 0} required={['name', 'address', 'title', 'price', 'qty', 'email', 'mobile'].includes(f)} />
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
                 </label>
               ))}
               {!['users', 'me'].includes(edit.kind) && <label>Photo<input type="file" name="file" accept="image/*" required={!edit.row._id} /></label>}

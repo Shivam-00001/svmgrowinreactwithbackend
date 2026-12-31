@@ -6,6 +6,7 @@ import { useAuth } from './AuthContext.jsx'
 
 const titles = { login: 'Login', register: 'Create account', forgot: 'Reset password' }
 
+<<<<<<< HEAD
 // digits only, 10 at most; a pasted +91 is removed
 function tenDigits(e) {
   let v = e.target.value.replace(/\D/g, '')
@@ -13,6 +14,8 @@ function tenDigits(e) {
   e.target.value = v.slice(0, 10)
 }
 
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 export default function AuthModal({ onClose }) {
   const [view, setView] = useState('login') // login | register | forgot
   const [error, setError] = useState('')
@@ -57,7 +60,11 @@ export default function AuthModal({ onClose }) {
     if (!id.trim()) return setError('Enter your email or mobile number first.')
     try {
       const otp = await store.sendOtp(id)
+<<<<<<< HEAD
       setNotice(otp ? `Demo OTP: ${otp} (valid for 5 minutes)` : 'OTP aapke registered email par bhej diya gaya hai. Spam folder bhi check karein.')
+=======
+      setNotice(otp ? `Demo OTP: ${otp} (valid for 5 minutes)` : 'OTP sent.')
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
     } catch (err) {
       setError(err.message)
     }
@@ -85,12 +92,16 @@ export default function AuthModal({ onClose }) {
             </fieldset>
             <label>Full name<input name="name" autoComplete="name" required /></label>
             <label>Email<input type="email" name="email" autoComplete="email" required /></label>
+<<<<<<< HEAD
             <label>Mobile number
               <span className="au-otp">
                 <span className="au-code">+91</span>
                 <input type="tel" name="mobile" inputMode="numeric" autoComplete="tel-national" onInput={tenDigits} required />
               </span>
             </label>
+=======
+            <label>Mobile number<input type="tel" name="mobile" autoComplete="tel" required /></label>
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
           </>
         )}
 

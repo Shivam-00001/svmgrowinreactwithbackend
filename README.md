@@ -27,7 +27,10 @@ An event services website where businesses list their items or services and cust
 - Tables for users, businesses, cards and bookings with view, edit and delete
 - Block or unblock users
 - Edit website text and images with "Edit website"
+<<<<<<< HEAD
 - Add, edit and delete offers and blog posts, and change website numbers (Website tab)
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
 - Activity logs are stored in the database
 
 ## Booking flow
@@ -82,3 +85,7 @@ Admin logs in from the same login form. Never commit `.env` to Git.
 ## Not done yet
 
 - Direct photo/video upload to Facebook, Instagram and YouTube
+<<<<<<< HEAD
+=======
+- The `laravel-backend/` folder is old and does not support the current website
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c

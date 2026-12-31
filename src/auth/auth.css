@@ -60,5 +60,8 @@ button#book-btn{ cursor:pointer; font-family:inherit }
 .au-status.paid, .au-status.confirmed{ color:#4ade80 }
 .au-status.cancelled, .au-status.rejected{ color:#f87171 }
 .au-edit{ position:fixed; left:12px; bottom:90px; z-index:1500 }
+<<<<<<< HEAD
 
 .au-code{ display:flex; align-items:center; padding:0 12px; border:1px solid var(--stroke); border-radius:12px; color:var(--muted) }
+=======
+>>>>>>> 1e4e469c97985ae514a45d61186e3e0ad2f8c45c
